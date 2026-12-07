@@ -27,13 +27,13 @@ const projects = [
   },
   {
     icon: Mic,
-    title: "Whisper Dictate",
+    title: "Hush",
     description:
-      "Local-first voice dictation powered by OpenAI Whisper. Fast, private, and accurate transcription right from your desktop. No cloud, no data sent anywhere.",
+      "Free, local dictation for macOS. Hold fn, speak, release: the text lands wherever your cursor is. Runs 100% on your Mac with Parakeet, Cohere or Whisper. No account, no quota, no cloud.",
     status: "Live" as const,
     href: "https://github.com/GuigsEvt/whisper-dictate",
-    site: null,
-    tags: ["Whisper", "macOS", "Local"],
+    site: "https://hush.flowpace.ai",
+    tags: ["SwiftUI", "macOS", "Local"],
   },
 ];
 
@@ -121,8 +121,14 @@ export function OpenSourceSection() {
               transition={{ duration: 0.4, delay: (i + 1) * 0.1 }}
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-9 h-9 rounded-lg bg-white/[0.05] border border-white/[0.07] flex items-center justify-center">
-                  <project.icon className="w-4 h-4 text-muted" />
+                <div
+                  className={
+                    project.status === "Live"
+                      ? "w-9 h-9 rounded-lg bg-accent/10 border border-accent/15 flex items-center justify-center"
+                      : "w-9 h-9 rounded-lg bg-white/[0.05] border border-white/[0.07] flex items-center justify-center"
+                  }
+                >
+                  <project.icon className={project.status === "Live" ? "w-4 h-4 text-accent" : "w-4 h-4 text-muted"} />
                 </div>
                 <span className={`${statusStyles[project.status]} rounded-full px-2.5 py-0.5 text-xs font-medium`}>
                   {project.status}
@@ -137,13 +143,23 @@ export function OpenSourceSection() {
                   </span>
                 ))}
               </div>
-              <div className="flex items-center gap-3 mt-5 pt-4 border-t border-white/[0.05]">
+              <div className="flex flex-wrap items-center gap-2.5 mt-5 pt-4 border-t border-white/[0.05]">
+                {project.site && (
+                  <a
+                    href={project.site}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-sm font-medium text-body hover:text-heading transition-colors border border-white/10 hover:border-white/20 rounded-lg px-3 py-1.5"
+                  >
+                    Live site <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
                 {project.href ? (
                   <a
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-accent hover:text-accent-light text-sm transition-colors flex items-center gap-1.5"
+                    className="flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light transition-colors border border-accent/25 hover:border-accent/40 rounded-lg px-3 py-1.5"
                   >
                     GitHub <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>

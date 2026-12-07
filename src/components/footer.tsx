@@ -9,7 +9,7 @@ const footerLinks = {
   "Open Source": [
     { label: "Steno ASR", href: "https://github.com/GuigsEvt/steno-asr" },
     { label: "Vibe Cleaner", href: "#" },
-    { label: "Whisper Dictate", href: "#" },
+    { label: "Hush", href: "https://hush.flowpace.ai" },
   ],
 };
 
