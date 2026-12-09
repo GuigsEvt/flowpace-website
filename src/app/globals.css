@@ -152,3 +152,11 @@
 .react-flow__attribution {
   display: none !important;
 }
+
+/* Horizontal carousels: scroll with touch, trackpad or the arrows, no visible bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
